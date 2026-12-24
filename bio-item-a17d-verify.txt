@@ -1,0 +1,15 @@
+The answer is 23.7 s. It stands in the first section of the attached notes, where the key script prints "mean time 23.7376 s", and the two independent routes of the second section reach the same figure.
+
+Worked with a calculator, the lower mass means the head carried no phosphate, since the mass difference quoted for this very procedure, twenty minutes with the phosphatases at work included, is what a phosphate-bearing protein yields; nothing clings, so only the cylinder and the head are dragged. The mean of the two bounding viscosities is (10.00+1.000)/2 = 5.500 mPa s, the logarithm argument 0.1000 x 4.000 nm / (5.500 mPa s x 2.000 nm) = 36.36, its logarithm 3.5936, less Euler's constant 0.5772 leaves 3.0164, and the drag of the cylinder is 4 pi x 0.1000 x 4.000 nm / 3.0164 = 1.6664e-9 kg/s. The head adds 6 pi x 10.00 mPa s x 5.000 nm = 9.4248e-10 kg/s. Drags add because the parts move at one speed, so D = 4.282e-21 / 2.6089e-9 = 1.6413 um^2/s. The rim has sine 3.000/5.000 = 0.6000 and cosine 0.8000, so q = 0.2000; the mean time from cosine u is (R^2/D) ln[(1-u)/q], and averaging it over u spread evenly from -1 to 0.8000 gives (2 ln 2 - 2 + q - q ln q)/(2-q) - ln q = 1.5584. With R^2/D = 25.00/1.6413 = 15.232 s the answer is 15.232 x 1.5584 = 23.74 s, or 23.7 s to three figures.
+
+The most tempting wrong answer is 66.6 s, had the phosphate been there: the clinging sphere of 25.00 nm adds 6 pi x 10.00 mPa s x 25.00 nm = 4.7124e-9 kg/s, so D = 0.58487 um^2/s and the mean time 15.232 x (1.6413/0.58487) x 1.5584 = 66.6 s. The quoted mass reference forbids it. Leaving the head out gives 15.2 s, adding diffusion coefficients instead of drags 5.48 s, shearing the cytoplasm alone 27.5 s, the salt solution alone 18.3 s, and treating the contact as a small mark 19.8 s.
+
+A short program that prints the answer:
+
+    import math
+    zm = 4*math.pi*0.1*4e-9/(math.log(0.1*4e-9/(5.5e-3*2e-9))-0.5772)
+    D = 4.282e-21/(zm + 6*math.pi*10e-3*5e-9)
+    q = 1 - 0.8
+    print((25e-12/D)*((2*math.log(2)-2+q-q*math.log(q))/(2-q)-math.log(q)))
+
+The drag on the cylinder is the leading logarithmic law for a slender inclusion in a thin viscous sheet, the one a hand computation can use: the cylinder's radius is an eighteenth of the sheet's own length eta_m h/(eta_c + eta_w) = 36.36 nm, well inside the slender range, and the exact drag for an inclusion of arbitrary size has to be got numerically. Takebayashi, Kamimura and Ueda found that law to hold for real transmembrane proteins (Journal of Cell Science 136, jcs260280, 2023); the membrane viscosity used lies inside the measured range quoted by Faizi, Dimova and Vlahovska (Biophysical Journal 121, 910, 2022); the cytoplasmic viscosity is the one Kwapiszewska and colleagues report for probes of this size (The Journal of Physical Chemistry Letters 11, 6914, 2020); capture at a cell's contact with a coated surface is the setting of McArthur and colleagues (Proceedings of the National Academy of Sciences 122, e2422528122, 2025); and the phosphatase inhibitors that a plain buffer leaves out are standard practice, as in Chruscinski and colleagues (PLoS ONE 8, e82164, 2013).
